@@ -39,20 +39,20 @@ externalDocs:
   url: https://opencagedata.com/api
     
 servers:
-  - url: https://api.opencagedata.com/geocode/v1
+  - url: https://api.opencagedata.com
     name: OpenCage geocoding API
 
-security: 
+security:
   - ApiKeyAuth: []
 
 paths:
   /ping:
     $ref: paths/ping.yaml
-  /json:
+  /geocode/v1/json:
     $ref: paths/json.yaml
-  /xml:
+  /geocode/v1/xml:
     $ref: paths/xml.yaml
-  /geojson:
+  /geocode/v1/geojson:
     $ref: paths/geojson.yaml
 
 components:

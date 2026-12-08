@@ -18,7 +18,7 @@ info:
   x-logo:
     url: https://opencagedata.com/opencagelogo-green.png
 servers:
-  - url: https://api.opencagedata.com/geocode/v1
+  - url: https://api.opencagedata.com
     name: OpenCage geocoding API
 security:
   - ApiKeyAuth: []
@@ -52,7 +52,7 @@ paths:
               schema:
                 type: string
                 example: pong
-  /json:
+  /geocode/v1/json:
     get:
       description: Geocode (JSON)
       operationId: get-json
@@ -67,7 +67,6 @@ paths:
         - $ref: '#/components/parameters/add_request'
         - $ref: '#/components/parameters/bounds'
         - $ref: '#/components/parameters/countrycode'
-        - $ref: '#/components/parameters/jsonp'
         - $ref: '#/components/parameters/language'
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/no_annotations'
@@ -162,7 +161,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response'
-  /xml:
+  /geocode/v1/xml:
     get:
       description: Geocode (XML)
       operationId: get-xml
@@ -177,7 +176,6 @@ paths:
         - $ref: '#/components/parameters/add_request'
         - $ref: '#/components/parameters/bounds'
         - $ref: '#/components/parameters/countrycode'
-        - $ref: '#/components/parameters/jsonp'
         - $ref: '#/components/parameters/language'
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/no_annotations'
@@ -272,7 +270,7 @@ paths:
             text/xml; charset=utf-8:
               schema:
                 $ref: '#/components/schemas/Response'
-  /geojson:
+  /geocode/v1/geojson:
     get:
       description: Geocode (GeoJSON)
       operationId: get-geojson
@@ -286,7 +284,6 @@ paths:
         - $ref: '#/components/parameters/add_request'
         - $ref: '#/components/parameters/bounds'
         - $ref: '#/components/parameters/countrycode'
-        - $ref: '#/components/parameters/jsonp'
         - $ref: '#/components/parameters/language'
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/no_annotations'
@@ -469,21 +466,6 @@ components:
           - at
           - ch,li
         minLength: 2
-    jsonp:
-      name: jsonp
-      description: wraps the returned JSON with a function name.
-      in: query
-      required: false
-      x-externalDocs:
-        description: jsonp parameter documentation
-        url: https://opencagedata.com/api#jsonp-param
-      schema:
-        type: string
-        description: Function name to wrap the JSON response in for JSONP callbacks
-        examples:
-          - myfunc
-          - callback
-          - handleResult
     language:
       description: an IETF format language code or "native"
       name: language
