@@ -406,7 +406,7 @@ components:
           - Times Square, New York, USA
           - Eiffel Tower
     abbrv:
-      description: when true we attempt to abbreviate the formatted field of results.
+      description: when set to 1 we attempt to abbreviate the formatted field of results.
       in: query
       name: abbrv
       required: false
@@ -414,30 +414,39 @@ components:
         description: abbrv parameter documentation
         url: https://opencagedata.com/api#abbrv-param
       schema:
-        type: boolean
-        default: false
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
     address_only:
       name: address_only
-      description: when true we include only address details in the formatted field of results.
+      description: when set to 1 we include only address details in the formatted field of results.
       in: query
       required: false
       x-externalDocs:
         description: address_only parameter documentation
         url: https://opencagedata.com/api#address_only-param
       schema:
-        type: boolean
-        default: false
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
     add_request:
       name: add_request
       in: query
-      description: if true the request is included in the response.
+      description: if set to 1 the request is included in the response.
       required: false
       x-externalDocs:
         description: add_request parameter documentation
         url: https://opencagedata.com/api#add_request-param
       schema:
-        default: false
-        type: boolean
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
     bounds:
       in: query
       description: four coordinate points forming the south-west and north-east corners of a bounding box
@@ -498,48 +507,60 @@ components:
           - 3
     no_annotations:
       name: no_annotations
-      description: when true annotations are not added to results.
+      description: when set to 1 annotations are not added to results.
       in: query
       required: false
       x-externalDocs:
         description: no_annotations parameter documentation
         url: https://opencagedata.com/api#no_annotations-param
       schema:
-        type: boolean
-        default: false
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
     no_dedupe:
       name: no_dedupe
-      description: when true results are not deduplicated
+      description: when set to 1 results are not deduplicated
       in: query
       required: false
       x-externalDocs:
         description: no_dedupe parameter documentation
         url: https://opencagedata.com/api#no_dedupe-param
       schema:
-        type: boolean
-        default: false
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
     no_record:
       name: no_record
-      description: when true query content is not logged
+      description: when set to 1 query content is not logged
       in: query
       required: false
       x-externalDocs:
         description: no_record parameter documentation
         url: https://opencagedata.com/api#no_record-param
       schema:
-        type: boolean
-        default: false
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
     pretty:
       name: pretty
-      description: when true results are pretty printed
+      description: when set to 1 results are pretty printed
       in: query
       required: false
       x-externalDocs:
         description: pretty parameter documentation
         url: https://opencagedata.com/api#pretty-param
       schema:
-        type: boolean
-        default: false
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
     proximity:
       name: proximity
       description: lat,lng to bias results
@@ -558,15 +579,18 @@ components:
           - 42.359578,-71.091982
     roadinfo:
       name: roadinfo
-      description: when true we geocode to nearest road, include roadinfo annotation
+      description: when set to 1 we geocode to nearest road, include roadinfo annotation
       in: query
       required: false
       x-externalDocs:
         description: roadinfo parameter documentation
         url: https://opencagedata.com/api#roadinfo-param
       schema:
-        type: boolean
-        default: false
+        type: integer
+        enum:
+          - 0
+          - 1
+        default: 0
   headers:
     ratelimit-limit:
       description: '**Non-subscription customers only.** Total number of API requests your account is limited to over given time period (24 hours for free trials).'

@@ -1,4 +1,4 @@
-description: "when true we attempt to abbreviate the formatted field of results."
+description: "when set to 1 we attempt to abbreviate the formatted field of results."
 in: query
 name: abbrv
 required: false
@@ -6,5 +6,8 @@ x-externalDocs:
   description: abbrv parameter documentation
   url: https://opencagedata.com/api#abbrv-param
 schema:
-  type: boolean
-  default: false
+  type: integer
+  enum:
+    - 0
+    - 1
+  default: 0

@@ -1,10 +1,13 @@
 name: add_request
 in: query
-description: if true the request is included in the response.
+description: if set to 1 the request is included in the response.
 required: false
 x-externalDocs:
   description: add_request parameter documentation
   url: https://opencagedata.com/api#add_request-param
 schema:
-  default: false  
-  type: boolean
+  type: integer
+  enum:
+    - 0
+    - 1
+  default: 0

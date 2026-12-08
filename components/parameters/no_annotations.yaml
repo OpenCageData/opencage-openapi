@@ -1,11 +1,14 @@
 name: no_annotations
-description: when true annotations are not added to results.
+description: when set to 1 annotations are not added to results.
 in: query
 required: false
 x-externalDocs:
   description: no_annotations parameter documentation
   url: https://opencagedata.com/api#no_annotations-param
-schema:  
-  type: boolean
-  default: false
+schema:
+  type: integer
+  enum:
+    - 0
+    - 1
+  default: 0
 
